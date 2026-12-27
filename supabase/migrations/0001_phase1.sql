@@ -294,6 +294,8 @@ create policy blocks_delete on public.blocks for delete to authenticated
 
 -- ──────────────────────────────── privileges ────────────────────────────────
 
+-- Works whether or not "Grant API access to new tables automatically" was ticked.
+grant usage on schema public to anon, authenticated;
 revoke all on all tables in schema public from anon, authenticated;
 grant select on public.profiles to authenticated;
 grant update (username, avatar) on public.profiles to authenticated;
