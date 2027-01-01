@@ -175,8 +175,10 @@ function EditTag({ tagId, onClose }: { tagId: string; onClose: () => void }) {
       setError((e as Error).message)
     }
   }
+  const [armed, setArmed] = useState(false)
+  // No popups: the first tap asks, the second tap does it.
   async function remove() {
-    if (!confirm(`Delete the tag "${tag.name}"? Your contacts stay.`)) return
+    if (!armed) return setArmed(true)
     try {
       await api.deleteTag(tagId)
       await refresh()
@@ -196,7 +198,9 @@ function EditTag({ tagId, onClose }: { tagId: string; onClose: () => void }) {
         <ColorPicker value={color} onChange={setColor} />
         <ErrorNote error={error} />
         <button className="primary" onClick={save}>Save</button>
-        <button className="danger-link" onClick={remove}>Delete tag</button>
+        <button className="danger-link" onClick={remove}>
+          {armed ? 'Tap again to delete (your contacts stay)' : 'Delete tag'}
+        </button>
       </div>
     </Sheet>
   )

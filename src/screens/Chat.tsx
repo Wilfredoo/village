@@ -220,8 +220,10 @@ function ContactMenu({ contact, onClose }: { contact: Contact; onClose: () => vo
     }
   }
 
+  const [armed, setArmed] = useState(false)
+  // No popups: the first tap asks, the second tap does it.
   const remove = async () => {
-    if (!confirm(`Remove ${contact.username} from your village? Your conversation disappears for both of you.`)) return
+    if (!armed) return setArmed(true)
     await run(() => api.removeConnection(contact.connection_id))()
     navigate('/contacts', { replace: true })
   }
@@ -264,7 +266,9 @@ function ContactMenu({ contact, onClose }: { contact: Contact; onClose: () => vo
         </div>
 
         <h3>Boundaries</h3>
-        <button className="danger-link" onClick={remove}>Remove from village</button>
+        <button className="danger-link" onClick={remove}>
+          {armed ? `Tap again: remove ${contact.username} and your conversation for both of you` : 'Remove from village'}
+        </button>
         {!reporting ? (
           <button className="danger-link" onClick={() => setReporting(true)}>Report or block</button>
         ) : (
